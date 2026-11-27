@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Background color changer</title>
+    <style>
+        body{
+            margin: 0px;
+            margin-top: 0px;
+        }
+        .red{
+            background-color: #cf4040;
+            color: #7d0b0b;
+            width: 99.7vw;
+            height: 99vh;
+        }
+        .cyan{
+            background-color: #35b899;
+            color: #0e755d;
+            width: 100vw;
+            height: 100vh;
+        }
+    </style>
+</head>
+<body>
+    <div class="red">
+        <h1>Background color changer</h1>
+        <button>Change background</button>
+    </div>
+
+    <script>
+        const btn = document.querySelector("button");
+        const div = document.querySelector("div");
+
+        btn.onclick(function(){
+           if(div.classList.contains("red") === true){
+                div.classList.add("cyan");    
+                div.classList.remove("red");
+                return;
+           }
+           else if(div.classList.contains("cyan") === true){
+                div.classList.add("red");
+                div.classList.remove("cyan");
+                
+                return;
+           }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Letter counter</title>
+    <style>
+        body{
+            margin: 0px;
+        }
+        div{
+            width: 100vw;
+            height: 100vh;
+            background-color: darkseagreen;
+            color: darkslategray;
+        }
+    </style>
+</head>
+<body>
+    <div>
+        <h1>Letter counter</h1>
+        <input type="text">
+        <h3>Letter count: 0</h3>
+    </div>
+
+    <script>
+        const text = document.querySelector("input");
+        const h3 = document.querySelector("h3");
+        let n = 0;
+
+        text.addEventListener("input", function(){
+            n = text.value.length;
+            h3.textContent = "Letter count: " + n;
+        });
+    </script>
+</body>
+</html>

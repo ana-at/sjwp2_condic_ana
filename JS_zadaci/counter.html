@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Counter</title>
+    <style>
+        body{
+            margin: 0px;
+        }
+        div{
+            width: 100vw;
+            height: 100vh;
+            background-color: darkseagreen;
+            color: darkslategray;
+        }
+    </style>
+</head>
+<body>
+    <div>
+        <h1>Counter</h1>
+        <h2>0</h2>
+        <button id="plus">+</button>
+        <button id="minus">-</button>
+    </div>
+
+    <script>
+        const btn1 = document.getElementById("plus");
+        const btn2 = document.getElementById("minus");
+        const text = document.querySelector("h2");
+        let br = 0;
+
+        btn1.addEventListener("click", function(){
+            br++;
+            text.textContent = br;
+        });
+        btn2.addEventListener("click", function(){
+            br--;
+            text.textContent = br;
+        });
+    </script>
+</body>
+</html>

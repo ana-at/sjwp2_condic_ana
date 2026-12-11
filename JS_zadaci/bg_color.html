@@ -33,8 +33,8 @@
         const btn = document.querySelector("button");
         const div = document.querySelector("div");
 
-        btn.onclick(function(){
-           if(div.classList.contains("red") === true){
+        btn.addEventListener("click", function(){
+            if(div.classList.contains("red") === true){
                 div.classList.add("cyan");    
                 div.classList.remove("red");
                 return;
@@ -42,7 +42,6 @@
            else if(div.classList.contains("cyan") === true){
                 div.classList.add("red");
                 div.classList.remove("cyan");
-                
                 return;
            }
         });

@@ -19,7 +19,7 @@
             background-color: aliceblue;
             height: 200px;
             width: 350px;
-            border-color: white;
+            border: 2px solid white;
         }
         .pokreni{
             border-radius: 5px;
@@ -41,16 +41,65 @@
         const btn_pok = document.querySelector(".pokreni");
         const boja = document.querySelector(".pr");
         const vr = document.getElementById("t");
+        let vrijemePocetka;
+        let timer;
+        let igraAktivna = false;
+        let cekanje = false;
 
         btn_pok.addEventListener("click", function(){
-            let rand = Math.floor((Math.random()*4)+2);
 
-            setTimeout(function(){
+            if (cekanje || igraAktivna) {
+                return;
+            }
+
+            clearTimeout(timer);
+
+            cekanje = true;
+            igraAktivna = false;
+
+            let cekanjeVrijeme = Math.floor(Math.random() * 4000) + 2000;
+
+            timer = setTimeout(function () {
+
                 boja.style.backgroundColor = "darkseagreen";
 
+                vrijemePocetka = Date.now();
 
-            }, rand*1000);
+                cekanje = false;
+                igraAktivna = true;
+
+            }, cekanjeVrijeme);
+
         });
+        
+        boja.addEventListener("click", function () {
+
+            // Ako korisnik klikne prije promjene boje
+            if (cekanje) {
+
+                clearTimeout(timer);
+
+                cekanje = false;
+
+                vr.textContent = "Prerano!";
+
+                return;
+            }
+
+            // Ako je igra aktivna
+            if (igraAktivna) {
+
+                let vrijemeReakcije = Date.now() - vrijemePocetka;
+
+                vr.textContent = "Vrijeme reakcije: " + vrijemeReakcije + " ms";
+
+                igraAktivna = false;
+
+                boja.style.backgroundColor = "aliceblue";
+            }
+
+        });
+        
     </script>
 </body>
 </html>

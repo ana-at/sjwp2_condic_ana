@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zadatak 3</title>
+</head>
+<body>
+    <h1>Informacije o automobilu</h1>
+    <p></p>
+    <br>
+    <button id="ub">Ubrzaj</button>
+    <button id="us">Uspori</button>
+
+    <script>
+        const p = document.querySelector("p");
+        const btnub = document.getElementById("ub");
+        const btnus = document.getElementById("us");
+
+        
+        function Automobil (marka, model, godina, brzina){
+            this.marka = marka;
+            this.model = model;
+            this.godina = godina;
+            this.brzina = brzina;
+            this.prikaziPodatke = function(){
+                p.textContent = this.marka + ", " + this.model + ", " + this.godina + "., " + this.brzina + " km/h";
+            }
+            this.Ubrzaj = function(){
+                this.brzina += 10;
+                this.prikaziPodatke();
+            }
+            this.Uspori = function(){
+                this.brzina -= 10;
+                if(this.brzina < 0){
+                    this.brzina = 0;
+                }
+                this.prikaziPodatke();
+            }
+        }
+
+        const a1 = new Automobil("Marka1", "Model1", 2020, 0);
+        a1.prikaziPodatke();
+        btnub.addEventListener("click", function(){
+            a1.Ubrzaj();
+        });
+        btnus.addEventListener("click", function(){
+            a1.Uspori();
+        });
+    </script>
+</body>
+</html>

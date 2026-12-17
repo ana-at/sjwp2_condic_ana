@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zadatak 2</title>
+</head>
+<body>
+    <h1>Promjena izgleda</h1>
+    <p>Ovo je odlomak koji će se mijenjati</p>
+    <br>
+    <button id="c">Crvena</button>
+    <button id="p">Plava</button>
+    <button id="z">Zelena</button>
+
+    <script>
+        const p = document.querySelector("p");
+        const btnc = document.getElementById("c");
+        const btnp = document.getElementById("p");
+        const btnz = document.getElementById("z");
+
+        btnc.addEventListener("click", function(){
+            p.style.color = "red";
+        });
+        btnp.addEventListener("click", function(){
+            p.style.color = "blue";
+        });
+        btnz.addEventListener("click", function(){
+            p.style.color = "green";
+        });
+    </script>
+</body>
+</html>
